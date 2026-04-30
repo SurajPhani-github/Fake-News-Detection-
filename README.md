@@ -1,95 +1,114 @@
-Fake News Detection using LSTM
-Overview
+📰 Fake News Detection using LSTM
+📌 Overview
 
-This project implements a deep learning-based fake news detection system using an LSTM (Long Short-Term Memory) neural network. The model classifies news articles as real (1) or fake (0) based on textual content.
+This project builds a Deep Learning-based Fake News Detection system using an LSTM (Long Short-Term Memory) neural network.
+It classifies news articles as Real (1) or Fake (0) by analyzing textual content.
 
-The system combines datasets of real and fake news, applies preprocessing and tokenization, and trains an LSTM model for binary classification.
+The model is trained on combined datasets of real and fake news, with preprocessing and tokenization applied before feeding data into the neural network.
 
-Features
-Combines real and fake news datasets
-Performs text preprocessing and cleaning
-Converts text into numerical sequences using tokenization
-Uses an LSTM-based neural network for classification
-Visualizes training and validation performance
-Saves the trained model for future use
-Dataset
+🚀 Features
+📊 Combines real and fake news datasets
+🧹 Text preprocessing & cleaning
+🔢 Tokenization and sequence padding
+🧠 LSTM-based deep learning model
+📈 Training visualization (accuracy & loss)
+💾 Model saving for reuse
+📂 Dataset
 
-The project uses two datasets:
+The project uses two CSV files:
 
-fake.csv for fake news articles
-true.csv for real news articles
-Dataset Processing
-Assigns labels:
-0 for fake news
-1 for real news
-Removes unnecessary columns such as subject and date
-Merges and shuffles both datasets
-Data Preprocessing
-Steps
+fake.csv → Fake news articles
+true.csv → Real news articles
+Dataset Processing:
+Labeling:
+0 → Fake news
+1 → Real news
+Columns like subject and date are removed
+Datasets are merged and shuffled
+🧹 Data Preprocessing
+Steps:
 Convert text to lowercase
 Remove special characters
-Remove extra whitespace
-Combine title and text into a single field
-Tokenization and Padding
+Remove extra spaces
+Combine:
+title + text → cleaned_text
+🔤 Tokenization & Padding
 Vocabulary size: 10,000
-Maximum sequence length: 500
-Uses an out-of-vocabulary token for unknown words
+Max sequence length: 500
+Unknown words handled using <OOV> token
 
-Text is converted into sequences and padded to ensure uniform input size.
+Text is converted into numerical sequences and padded to fixed length before training.
 
-Model Architecture
+🧠 Model Architecture
 
-Input Layer (sequence length: 500)
-→ Embedding Layer (vocabulary size: 10,000, output dimension: 128)
-→ LSTM Layer (100 units)
-→ Dropout (0.3)
-→ Dense Layer (64 units, ReLU activation)
-→ Dropout (0.3)
-→ Output Layer (1 unit, Sigmoid activation)
+The model is built using TensorFlow/Keras Functional API:
 
-Training Configuration
+Input Layer (500 tokens)
+        ↓
+Embedding Layer (10,000 × 128)
+        ↓
+LSTM Layer (100 units)
+        ↓
+Dropout (0.3)
+        ↓
+Dense Layer (64, ReLU)
+        ↓
+Dropout (0.3)
+        ↓
+Output Layer (1, Sigmoid)
+Key Points:
+Embedding Layer converts words into dense vectors
+LSTM Layer captures sequential dependencies in text
+Dropout prevents overfitting
+Sigmoid Output for binary classification
+⚙️ Training Configuration
 Batch size: 32
 Epochs: 10
-Train-test split: 80/20
-Loss function: Binary Crossentropy
+Train/Test Split: 80% / 20%
+Loss Function: Binary Crossentropy
 Optimizer: Adam
-Evaluation metric: Accuracy
-Results Visualization
+Metrics: Accuracy
+📈 Results Visualization
 
-The model generates plots for:
+The model plots:
 
-Training and validation accuracy
-Training and validation loss
+Training vs Validation Accuracy
+Training vs Validation Loss
 
-These plots help evaluate model performance and detect overfitting.
+This helps evaluate:
 
-Model Saving
+Overfitting
+Model performance trends
+💾 Model Saving
 
 The trained model is saved as:
 
 fake_news_model.keras
 
-To load the model:
+You can later load it using:
 
 from tensorflow.keras.models import load_model
 model = load_model("fake_news_model.keras")
-How to Run
+▶️ How to Run
 1. Install Dependencies
 pip install tensorflow pandas numpy scikit-learn matplotlib
-2. Prepare Dataset
+2. Mount Google Drive (if using Colab)
+from google.colab import drive
+drive.mount('/content/drive')
+3. Place Dataset
 
-Ensure the dataset is structured as:
+Ensure:
 
-Fake_News Detection/
+/Fake_News Detection/
     ├── fake.csv
     └── true.csv
-3. Run the Notebook
+4. Run Notebook
 
-Execute all cells in the notebook sequentially.
+Execute all cells in sequence.
 
-Future Improvements
-Use Bidirectional LSTM
-Experiment with GRU or transformer-based models such as BERT
-Expand dataset for better generalization
-Deploy as a web application
-Perform hyperparameter tuning
+📊 Future Improvements
+🔍 Use Bidirectional LSTM
+⚡ Try GRU or Transformer models (BERT)
+📚 Add more datasets for better generalization
+🌐 Deploy as a web app (Flask/Streamlit)
+🧪 Hyperparameter tuning
